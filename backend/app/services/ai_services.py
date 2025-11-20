@@ -78,7 +78,7 @@ def generate_outfit_recommendation(
               "note": "A classic casual look from your wardrobe. (This is a mock response)"
             },
             {
-              "outf_it": ["Black Blazer", "White T-Shirt", "Blue Jeans"],
+              "outfit": ["Black Blazer", "White T-Shirt", "Blue Jeans"],
               "note": "A smart-casual option, perfect for your event. (This is a mock response)"
             }
           ]

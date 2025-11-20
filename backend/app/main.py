@@ -13,8 +13,8 @@ app = FastAPI(title="Fashion In-Tempo (FIT) API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:3000",  # Your future React dev server
-        # We will add your production URL here later
+        "http://localhost:3000", # Your future React dev server
+        "http://localhost:5173",  # We will add your production URL here later
     ],
     allow_credentials=True,
     allow_methods=["*"], # Allows all methods (GET, POST, etc.)
