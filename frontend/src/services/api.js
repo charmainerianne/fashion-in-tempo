@@ -1,18 +1,37 @@
 import axios from 'axios';
 
-// Create a connection to your FastAPI backend
-const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000/api/v1', // Your backend URL
-});
+    const api = axios.create({
+      baseURL: 'http://127.0.0.1:8000/api/v1',
+    });
 
-export const generateOutfit = async (data) => {
-  try {
-    const response = await api.post('/generate-outfit', data);
-    return response.data;
-  } catch (error) {
-    console.error("API Error:", error);
-    throw error;
-  }
-};
+    // Add an "Interceptor" to attach the token to every request
+    api.interceptors.request.use((config) => {
+      const token = localStorage.getItem('token');
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+      }
+      return config;
+    });
 
-export default api;
+    export const generateOutfit = async (data) => {
+      try {
+        const response = await api.post('/generate-outfit', data);
+        return response.data;
+      } catch (error) {
+        console.error("API Error:", error);
+        throw error;
+      }
+    };
+
+    // New function to get history
+    export const getHistory = async () => {
+        try {
+            const response = await api.get('/history');
+            return response.data;
+        } catch (error) {
+            console.error("History Error:", error);
+            return [];
+        }
+    };
+
+    export default api;

@@ -9,17 +9,15 @@ class ClothingItemBase(BaseModel):
     color: str | None = None
 
 # --- Create Schema ---
-# Used when the user is ADDING a new item to their wardrobe.
-# It inherits all fields from ClothingItemBase.
+# Used when the user is ADDING a new item to their wardrobe. It inherits all fields from ClothingItemBase.
 class ClothingItemCreate(ClothingItemBase):
-    pass  # No new fields needed
+    pass
 
 # --- Read/Display Schema ---
-# Used when READING an item from the database.
-# It includes the 'id' and has orm_mode = True.
+# Used when READING an item from the database. It includes the 'id' and has orm_mode = True.
 class ClothingItem(ClothingItemBase):
     id: int
-    owner_id: int # We also want to know who owns it
+    owner_id: int
 
     class Config:
-        orm_mode = True # Now `from_attributes = True` in Pydantic v2
+        from_attributes = True
