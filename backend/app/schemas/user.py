@@ -24,4 +24,4 @@ class User(UserBase):
     history_entries: list[RecommendationHistory] = []
 
     class Config:
-        orm_mode = True # Now `from_attributes = True` in Pydantic v2
+        from_attributes = True

@@ -26,7 +26,7 @@ class SavedOutfit(SavedOutfitBase):
     created_at: datetime.datetime
 
     class Config:
-        orm_mode = True # Now `from_attributes = True` in Pydantic v2
+        from_attributes = True
 
 class RecommendationHistory(RecommendationHistoryBase):
     id: int
@@ -34,4 +34,4 @@ class RecommendationHistory(RecommendationHistoryBase):
     created_at: datetime.datetime
 
     class Config:
-        orm_mode = True # Now `from_attributes = True` in Pydantic v2
+        from_attributes = True
