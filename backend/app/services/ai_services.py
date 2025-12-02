@@ -16,10 +16,10 @@ def generate_fashion_chat_response(
     'history' is a list of messages: [{"role": "user", "content": "..."}, {"role": "model", "content": "..."}]
     """
     
-    # 1. Prepare the wardrobe string
+    # Prepare the wardrobe string
     wardrobe_str = "\n".join(f"- {item}" for item in wardrobe)
     
-    # 2. Define the System Prompt (The AI's Personality & Rules)
+    # Define the System Prompt (The AI's Personality & Rules)
     system_instruction = f"""
     You are 'Fashion In-Tempo (FIT)', an intelligent and helpful personal stylist.
     
