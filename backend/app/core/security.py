@@ -7,10 +7,10 @@ from passlib.context import CryptContext
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 # Configuration for JWT
-# In a real app, these should be in your .env file!
+# these should be in .env file...
 SECRET_KEY = "YOUR_SUPER_SECRET_KEY_CHANGE_THIS" 
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
+ACCESS_TOKEN_EXPIRE_MINUTES = 1440
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
     """Check if a plain password matches the hashed password."""
