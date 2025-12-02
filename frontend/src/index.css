@@ -1,15 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
 @import "tailwindcss";
-
 @theme {
-  --font-serif: "Times New Roman", Times, serif;
+  --font-serif: "Playfair Display", "Times New Roman", serif;
 }
 
+/* Global Styles */
 body {
-  /* The gradient background matching your image */
-  background: linear-gradient(135deg, #dcdcdc 0%, #e6b9a6 30%, #d4a5c7 100%);
-  background-attachment: fixed; /* Keeps gradient fixed while scrolling */
+  background: linear-gradient(135deg, #61556c 0%, #7b6073 50%, #4b5774 100%);
+  background-attachment: fixed;
   font-family: var(--font-serif);
   color: white;
   margin: 0;
   min-height: 100vh;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.custom-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
 }

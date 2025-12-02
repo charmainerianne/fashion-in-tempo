@@ -14,7 +14,7 @@ from app.core.config import settings
 # --- End of Fix ---
 
 # Import pf models FIRST. This forces app.database to load.
-from app.models import user, wardrobe, outfit
+from app.models import user, wardrobe, outfit, chat
 
 # NOW import Base. It will be loaded in the cache.
 from app.db_base import Base
