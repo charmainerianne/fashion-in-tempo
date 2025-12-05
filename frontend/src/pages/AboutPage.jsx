@@ -111,12 +111,12 @@ const AboutPage = () => {
             
             <div className="grid grid-gols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-2">
-                    <p className="text-lg md:text-xl italic font-light">"Fashion is the armor to survive the reality of everyday life."</p>
-                    <p className="text-xs md:text-sm font-bold text-pink-300 uppercase tracking-widest">— Bill Cunningham</p>
+                    <p className="text-lg md:text-xl italic font-light">"---"</p>
+                    <p className="text-xs md:text-sm font-bold text-pink-300 uppercase tracking-widest">— C.R. Bordario</p>
                 </div>
                 <div className="space-y-2">
-                    <p className="text-lg md:text-xl italic font-light">"Style is a way to say who you are without having to speak."</p>
-                    <p className="text-xs md:text-sm font-bold text-pink-300 uppercase tracking-widest">— Rachel Zoe</p>
+                    <p className="text-lg md:text-xl italic font-light">"---"</p>
+                    <p className="text-xs md:text-sm font-bold text-pink-300 uppercase tracking-widest">— P.G. Lim</p>
                 </div>
             </div>
             
