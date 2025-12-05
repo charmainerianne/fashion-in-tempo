@@ -24,8 +24,8 @@ const AuthPage = () => {
     try {
         if (isSignup) {
             // HANDLE SIGN UP
-            await signupUser(username, password);
-            alert("Account created! Please log in.");
+            await signupUser(username, email, password);
+            alert("Account created! Please check your email and log in.");
             navigate('/login');
         } else {
             // HANDLE LOGIN
@@ -83,7 +83,8 @@ const AuthPage = () => {
         {isSignup && (
           <div className="flex flex-col">
             <input 
-                type="email" 
+                type="email"
+                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="bg-[#eebbc3] p-4 rounded-xl text-gray-700 placeholder-white/70 outline-none shadow-inner focus:ring-2 focus:ring-white"/>

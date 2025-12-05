@@ -10,7 +10,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// --- CHAT: Send Message ---
+// CHAT: Send Message
 export const sendChatMessage = async (message, sessionId, context = {}) => {
   try {
     const payload = { 
@@ -26,7 +26,7 @@ export const sendChatMessage = async (message, sessionId, context = {}) => {
   }
 };
 
-// --- HISTORY: Get All Sessions ---
+// HISTORY: Get All Sessions
 export const getSessions = async () => {
     try {
         const response = await api.get('/sessions');
@@ -36,7 +36,7 @@ export const getSessions = async () => {
     }
 };
 
-// --- HISTORY: Get Messages for a Session ---
+// HISTORY: Get Messages for a Session
 export const getSessionMessages = async (sessionId) => {
     try {
         const response = await api.get(`/sessions/${sessionId}/messages`);
@@ -45,5 +45,16 @@ export const getSessionMessages = async (sessionId) => {
         return [];
     }
 };
+
+export const saveOutfitToProfile = async (outfit_description, note) => {
+  return await api.post('/outfits/save', {
+    outfit_description, note
+  });
+};
+
+export const getSavedOutfits = async () => {
+  const response = await api.get('/outfits/my-saved');
+  return response.data;
+}
 
 export default api;
