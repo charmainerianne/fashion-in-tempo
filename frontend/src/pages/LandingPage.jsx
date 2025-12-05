@@ -7,32 +7,33 @@ const LandingPage = () => {
   return (
     <div className="h-screen flex flex-col items-center justify-center text-center p-4">
       {/* Logo Section */}
-      <h1 className="text-6xl md:text-8xl font-normal tracking-widest text-white drop-shadow-md flex items-center gap-2">
+      <h1 className="text-5xl md:text-8xl font-normal tracking-widest text-white drop-shadow-md flex items-center gap-2">
         FASHION
       </h1>
-      <div className="text-6xl md:text-8xl font-normal tracking-widest text-white drop-shadow-md flex items-center mb-4">
-        IN-TEMP
+      <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6">
+        <h1 className="text-5xl md:text-8xl tracking-widest font-normal whitespace-nowrap">
+          IN-TEMP
+        </h1>
         {/* The Cat Logo acting as the 'O' */}
-        <div className="bg-pink-300 rounded-full w-16 h-16 md:w-24 md:h-24 flex items-center justify-center border-2 border-black overflow-hidden mx-1">
-           <img src="/cat-logo.png" alt="O" className="w-full h-full object-cover" />
+        <div className="w-12 h-12 md:w-22 md:h-22 bg-pink-300 rounded-full flex items-center justify-center shadow-lg transform transition-transform flex-shrink-0">
+           <img src="/cat-logo.png" alt="O" className="w-full h-full object-cover rounded-full" />
         </div>
       </div>
 
-      <p className="text-sm md:text-base tracking-widest mb-12 uppercase">
+      <p className="text-xs md:text-xl md:text-base tracking-widest mb-12 uppercase">
         AI-Driven Outfit Recommender
       </p>
 
       <button 
         onClick={() => navigate('/app')}
-        className="bg-[#ff8fa3] text-white px-10 py-3 rounded-full text-lg font-bold shadow-lg hover:bg-[#ff708a] transition-all cursor-pointer"
-      >
+        className="bg-[#ff8fa3] text-white px-10 py-3 rounded-full text-lg font-bold shadow-lg hover:bg-[#ff708a] transition-all cursor-pointer">
         Get Started
       </button>
 
-      {/* Decorative bottom visuals */}
-      <div className="absolute bottom-10 flex gap-4 opacity-50">
-         {/* Little sparkles or flowers could go here */}
-      </div>
+      {/* Footer */}
+      <footer className="absolute bottom-6 w-full text-center text-white/20 text-xs tracking-widest font-sans">
+        © 2025 Fashion In-Tempo. ALL RIGHTS RESERVED.
+      </footer>
     </div>
   );
 };
