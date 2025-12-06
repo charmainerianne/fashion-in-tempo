@@ -60,7 +60,7 @@ const AboutPage = () => {
 
         {/* System Information */}
         <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/10 shadow-xl">
-            <h2 className="text-xl md: text-2xl font-bold mb-4 flex items-center gap-3 text-[#ff8fa3]">
+            <h2 className="text-xl md:text-2xl font-bold mb-4 flex items-center gap-3 text-[#ff8fa3]">
                 <Info size={24}/> What is FIT?
             </h2>
             <p className="text-sm md:text-lg leading-relaxed text-white/80 text-justify">
@@ -111,11 +111,11 @@ const AboutPage = () => {
             
             <div className="grid grid-gols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-2">
-                    <p className="text-lg md:text-xl italic font-light">"-----"</p>
+                    <p className="text-lg md:text-xl italic font-light">"Match your days with your outfits, and make them know you rock it."</p>
                     <p className="text-xs md:text-sm font-bold text-pink-300 uppercase tracking-widest">— C.R. Bordario</p>
                 </div>
                 <div className="space-y-2">
-                    <p className="text-lg md:text-xl italic font-light">"-----"</p>
+                    <p className="text-lg md:text-xl italic font-light">"Dress like you mean it, and walk like you own the moment."</p>
                     <p className="text-xs md:text-sm font-bold text-pink-300 uppercase tracking-widest">— P.G. Lim</p>
                 </div>
             </div>
