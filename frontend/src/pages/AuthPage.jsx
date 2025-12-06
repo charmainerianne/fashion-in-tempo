@@ -47,7 +47,7 @@ const AuthPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center pt-20 p-4 relative transition-all duration-500">
+    <div className="min-h-screen flex flex-col items-center pt-20 p-4 relative transition-all duration-500 font-serif">
       
       {/* Back Button */}
       <button onClick={() => navigate('/')} className="absolute top-10 left-10 text-white hover:opacity-80 cursor-pointer">
