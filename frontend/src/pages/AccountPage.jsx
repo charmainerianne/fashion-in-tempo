@@ -107,7 +107,7 @@ const AccountPage = () => {
   if (loading) return <div className="text-white text-center mt-20">Loading...</div>;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#4a3b52] to-[#2d2436] p-2 md:p-4 flex justify-center items-center">
+    <div className="min-h-screen bg-gradient-to-br from-[#4a3b52] to-[#2d2436] p-2 md:p-4 flex justify-center items-center font-serif">
       
       {/* Back Button */}
       <button onClick={() => navigate('/app')} className="absolute top-4 left-4 md:top-6 md:left-6 text-white/50 hover:text-white flex items-center gap-2 z-50 text-sm md:text-base">
