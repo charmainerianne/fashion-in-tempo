@@ -7,7 +7,7 @@ export const loginUser = async (username, password) => {
   formData.append('password', password);
 
   try {
-    const response = await api.post('/auth/login', formData, {
+    const response = await api.post('auth/login', formData, {
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
     });
     return response.data; 
@@ -19,7 +19,7 @@ export const loginUser = async (username, password) => {
 // SIGN UP
 export const signupUser = async (username, email, password) => {
     try {
-        const response = await api.post('/auth/signup', { 
+        const response = await api.post('/signup', { 
             username, 
             email, 
             password 
