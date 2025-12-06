@@ -111,7 +111,7 @@ const AboutPage = () => {
             
             <div className="grid grid-gols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-2">
-                    <p className="text-lg md:text-xl italic font-light">"Match your days with your outfits, and make them know you rock it."</p>
+                    <p className="text-lg md:text-xl italic font-light">"Match your days with your outfits, and let them know you rock it."</p>
                     <p className="text-xs md:text-sm font-bold text-pink-300 uppercase tracking-widest">— C.R. Bordario</p>
                 </div>
                 <div className="space-y-2">
