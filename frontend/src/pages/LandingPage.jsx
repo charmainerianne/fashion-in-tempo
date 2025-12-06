@@ -14,7 +14,7 @@ const LandingPage = () => {
         <h1 className="text-5xl md:text-8xl tracking-widest font-normal whitespace-nowrap">
           IN-TEMP
         </h1>
-        {/* The Cat Logo acting as the 'O' */}
+        {/* The Cat Logo as O */}
         <div className="w-12 h-12 md:w-22 md:h-22 bg-pink-300 rounded-full flex items-center justify-center shadow-lg transform transition-transform flex-shrink-0">
            <img src="/cat-logo.png" alt="O" className="w-full h-full object-cover rounded-full" />
         </div>
