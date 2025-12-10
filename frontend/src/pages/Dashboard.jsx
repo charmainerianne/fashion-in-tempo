@@ -273,6 +273,8 @@ const Dashboard = () => {
                                                 <div className="w-6 h-6 md:w-8 md:h-8 bg-pink-300 rounded-full border border-white flex items-center justify-center overflow-hidden"><img src="/cat-logo.png" className="w-full h-full object-cover"/></div>
                                                 <span className="font-bold tracking-wider text-pink-200 text-[15px] md:text-base">FASHION IN-TEMPO SYSTEM</span>
                                             </div>
+
+                                            {/* Outfit Card */}
                                             <div className="bg-white/5 rounded-xl p-3 md:p-6 border border-white/5">
                                                 <h3 className="text-md md:text-xl font-bold mb-3 md:mb-4 text-center tracking-widest border-b border-white/10 pb-2">OUTFIT RECOMMENDATION</h3>
                                                 <ul className="space-y-2 md:space-y-3 mb-3 md:mb-6">
@@ -281,6 +283,26 @@ const Dashboard = () => {
                                                     ))}
                                                 </ul>
                                                 <p className="text-xs md:text-sm bg-black/18 p-3 md:p-4 rounded-lg text-white/90 leading-relaxed">"{msg.content.note}"</p>
+                                                {(msg.content.stylist_rationale || msg.content.scent_pairing) && (
+                                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 border-t border-white/10 pt-4">
+                                                        {msg.content.stylist_rationale && (
+                                                            <div className="bg-pink-500/10 p-3 rounded-lg border border-pink-500/20">
+                                                                <h4 className="text-pink-200 text-xs font-bold uppercase tracking-widest mb-1 flex items-center gap-2">
+                                                                    Stylist's Rationale
+                                                                </h4>
+                                                                <p className="text-xs md:text-sm text-white/80 leading-snug">{msg.content.stylist_rationale}</p>
+                                                            </div>
+                                                        )}
+                                                        {msg.content.scent_pairing && (
+                                                            <div className="bg-purple-500/10 p-3 rounded-lg border border-pink-500/20">
+                                                                <h4 className="text-purple-200 text-xs font-bold uppercase tracking-widest mb-1 flex items-center gap-2">
+                                                                    Scent Pairing
+                                                                </h4>
+                                                                <p className="text-xs md:text-sm text-white/80 leading-snug">{msg.content.scent_pairing}</p>
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
                                     ) : (
