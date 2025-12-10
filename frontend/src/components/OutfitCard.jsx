@@ -24,6 +24,21 @@ const OutfitCard = ({ outfit, note }) => {
             " {note} "
           </p>
         </div>
+
+        <div className="grid grid-cols-1 gap-3">
+          {rationale && (
+            <div className="text-sm text-gray-600">
+              <span className="font-bold text-gray-800 block"> Why this works:</span>
+              {rationale}
+            </div>
+          )}
+          {scent && (
+            <div className="text-sm text-gray-600">
+              <span className="font-bold text-gray-800 block"> Scent Pairing:</span>
+              {scent}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
