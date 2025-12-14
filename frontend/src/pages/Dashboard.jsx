@@ -300,8 +300,8 @@ const Dashboard = () => {
                     <h1 className="text-4xl md:text-5xl text-white drop-shadow-lg tracking-widest text-center m-2 md:mb-4 leading-tight">{catchphrase.toUpperCase()}</h1>
                     <p className="text-xs md:text-lg text-white/70 text-center mb-12 tracking-wide font-light">AI-DRIVEN OUTFIT RECOMMENDER</p>
                     {/* DROPDOWN */}
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 w-full mb-10">
-                        <div className="flex flex-col items-center gap-2">
+                    <div className="grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-4 w-full mb-10">
+                        <div className="flex flex-col items-center md:col-span-2 gap-2">
                             <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base text-white">EVENT TYPE</span>
                             <div className="relative w-full">
                                 <select
@@ -315,7 +315,7 @@ const Dashboard = () => {
                             </div>
                         </div>
 
-                        <div className="flex flex-col items-center gap-2">
+                        <div className="flex flex-col items-center md:col-span-2 gap-2">
                             <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base text-white">STYLE</span>
                             <div className="relative w-full">
                                 <select
@@ -329,7 +329,7 @@ const Dashboard = () => {
                             </div>                        
                         </div>
 
-                        <div className="flex flex-col items-center gap-2">
+                        <div className="flex flex-col items-center md:col-span-2 gap-2">
                             <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base text-white">WEATHER</span>
                             <div className="relative w-full">
                                 <select
@@ -343,7 +343,7 @@ const Dashboard = () => {
                             </div>                        
                         </div>
 
-                        <div className="flex flex-col items-center gap-2">
+                        <div className="flex flex-col items-center md:col-span-2 md:col-start-2 gap-2">
                             <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base text-white">IDENTITY</span>
                             <div className="relative w-full">
                                 <select
@@ -356,7 +356,7 @@ const Dashboard = () => {
                             </div>                        
                         </div>
 
-                        <div className="flex flex-col items-center gap-2">
+                        <div className="flex flex-col items-center md:col-span-2 gap-2">
                             <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base text-white">BODY TYPE</span>
                             <div className="relative w-full">
                                 <select
