@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MapPin, Send, LayoutGrid, X, PlusCircle, Lock, Heart, Sparkle } from 'lucide-react';
+import { MapPin, Send, LayoutGrid, X, PlusCircle, Lock, Heart, Sparkles } from 'lucide-react';
 import { sendChatMessage, getSessions, getSessionMessages, saveOutfitToProfile } from '../services/api';
 import api from '../services/api';
 
