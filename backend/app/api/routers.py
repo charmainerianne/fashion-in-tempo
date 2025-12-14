@@ -1,8 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status, BackgroundTasks
 from fastapi.security import OAuth2PasswordBearer
+from fastapi.responses import Response
 from sqlalchemy.orm import Session
 from app.database import get_db
-from app.services.ai_services import generate_fashion_chat_response
+from app.services.ai_services import generate_fashion_chat_response, generate_outfit_image
 from app.models import wardrobe, user, outfit, chat
 from app.models.outfit import SavedOutfit
 from app.schemas import user as user_schema
@@ -270,3 +271,18 @@ def get_my_outfits(
     current_user: user.User = Depends(get_current_user)
 ):
     return db.query(SavedOutfit).filter(SavedOutfit.user_id == current_user.id).order_by(SavedOutfit.created_at.desc()).all()
+
+@router.post("/generate-image")
+async def generate_image_endpoint(request: dict):
+    description = request.get("description")
+    body_type = request.get("body_type", "Average")
+    gender = request.get("gender", "Woman")
+
+    image_bytes = generate_outfit_image(description, body_type, gender)
+
+    if isinstance(image_bytes, dict) and "error" in image_bytes:
+        raise HTTPException(status_code=503, detail=image_bytes["error"])
+    if not image_bytes:
+        raise HTTPException(status_code=500, detail="Image generation failed")
+    
+    return Response(content=image_bytes, media_type="image/png")
