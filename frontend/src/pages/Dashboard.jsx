@@ -421,7 +421,7 @@ const Dashboard = () => {
                                                             (msg.content.outfit ? msg.content.outfit.join(", ") : "Outfit") + ". " + msg.content.note
                                                         )}
                                                         disabled={isGeneratingImage}
-                                                        className="bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-lg transition-all w-full md:w-auto text-xs md:text-sm font-bold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                                        className="bg-[#aa4bb7] hover:bg-[#a61db8] text-white px-4 py-2 rounded-lg transition-all w-full md:w-auto text-xs md:text-sm font-bold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                                                         >
                                                             {isGeneratingImage ? (
                                                                 <>
