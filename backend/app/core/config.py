@@ -15,6 +15,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     GOOGLE_API_KEY: str | None = None
     WEATHER_API_KEY: str | None = None
+    SECRET_KEY: str
+    HUGGINGFACE_API_KEY: str
 
     class Config:
         # Explicitly tell pydantic to use this full path

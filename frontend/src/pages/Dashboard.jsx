@@ -11,6 +11,29 @@ const CATCHPHRASES = [
   "No more 'nothing to wear'.", "Fit check: Passed.", "Fashion, fast forwarded."
 ];
 
+const EVENT_OPTIONS = [
+    "Casual Hangout", "Date", "Job Interview", "Wedding Guest", "Gym / Workout", "Beach Trip",
+    "Formal Gala", "Office / Work", "School / University", "Party / Clubbing"
+];
+
+const STYLE_OPTIONS = [
+    "Minimalist", "Streetwear", "Vintage / Retro", "Business", "Casual", "Formal", "Bohemian", 
+    "Preppy", "Grunge", "Athleisure", "Chic", "Dark Academia", "Coquette"
+];
+
+const WEATHER_OPTIONS = [
+    "Sunny / Hot", "Rainy / Humid", "Cloudy / Overcast", "Stormy", "Cold / Air-conditioned",
+    "Windy", "Winter", "Spring", "Summer", "Fall" 
+]
+
+const BODY_TYPES = [
+    "Petite", "Plus Size", "Tall", "Average", "Muscular", "Curvy"
+]
+
+const GENDER_OPTIONS = [
+    "Woman", "Man", "Non-binary", "Genderqueer"
+];
+
 const Dashboard = () => {
   const navigate = useNavigate();
   const [username, setUsername] = useState(null);
@@ -30,11 +53,17 @@ const Dashboard = () => {
   const userMenuRef = useRef(null);
   const messagesEndRef = useRef(null);
 
+  // Generation of image according to the recommendation
+  const [generatedImage, setGeneratedImage] = useState(null);
+  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
+  const [gender, setGender] = useState("Woman");
+
   // Form States
   const [eventType, setEventType] = useState('');
   const [style, setStyle] = useState('');
   const [weather, setWeather] = useState('');
   const [userInput, setUserInput] = useState('');
+  const [bodyType, setBodyType] = useState(BODY_TYPES[3]);
 
   useEffect(() => {
     const storedUser = localStorage.getItem('username');
@@ -87,16 +116,22 @@ const Dashboard = () => {
       setMessages([]);
       setCurrentSessionId(null);
       setIsChatActive(false);
+
       setEventType('');
       setStyle('');
       setWeather('');
       setUserInput('');
+      setGender('');
+      setBodyType('');
+
+      setGeneratedImage(null);
       if (window.innerWidth < 768) setIsSidebarOpen(false);
   };
 
   // CLICK HISTORY ITEM
   const handleSessionClick = async (session) => {
       setLoading(true);
+      setGeneratedImage(null);
       setCurrentSessionId(session.id);
       
       const msgs = await getSessionMessages(session.id);
@@ -113,7 +148,8 @@ const Dashboard = () => {
 
     let msgText = userInput;
     if (initialContext) {
-        msgText = `I need an outfit for a ${initialContext.event_type} (${initialContext.aesthetic_preference} style). The weather is ${initialContext.manual_weather_input}. ${userInput}`;
+        msgText = `I am a ${initialContext.gender} with a ${initialContext.body_type} body type.
+        I need an outfit for a ${initialContext.event_type} (${initialContext.aesthetic_preference} style). The weather is ${initialContext.manual_weather_input}. ${userInput}`;
     }
     if (!msgText) return;
 
@@ -149,12 +185,32 @@ const Dashboard = () => {
   };
 
   const handleInitialSubmit = () => {
-      if(!eventType || !style || !weather) return alert("Please fill in fields.");
+      if(!eventType || !style || !weather || !gender || !bodyType) return alert("Please fill in all fields.");
       sendMessage({
           event_type: eventType,
           aesthetic_preference: style,
-          manual_weather_input: weather
+          manual_weather_input: weather,
+          gender: gender,
+          body_type: bodyType
       });
+  };
+
+  const handleGenerateImage = async (outfitDescription) => {
+    setIsGeneratingImage(true);
+    setGeneratedImage(null);
+    try {
+        const res = await api.post('/generate-image', {
+            description: outfitDescription,
+            body_type: bodyType,
+            gender: gender
+        } , { responseType: 'blob' });
+        const imageURL = URL.createObjectURL(res.data);
+        setGeneratedImage(imageURL);
+    } catch (error) {
+        alert("Image generation failed (Model might be busy). Try again!");
+    } finally {
+        setIsGeneratingImage(false);
+    }
   };
 
   return (
@@ -241,21 +297,76 @@ const Dashboard = () => {
             {/* CONTENT */}
             {!isChatActive ? (
                 <div className="flex-1 flex flex-col items-center justify-center max-w-4xl mx-auto w-full animate-fade-in">
-                    <h1 className="text-4xl md:text-5xl md:text-7xl text-white drop-shadow-lg tracking-widest text-center m-2 md:mb-4 leading-tight">{catchphrase.toUpperCase()}</h1>
+                    <h1 className="text-4xl md:text-5xl text-white drop-shadow-lg tracking-widest text-center m-2 md:mb-4 leading-tight">{catchphrase.toUpperCase()}</h1>
                     <p className="text-xs md:text-lg text-white/70 text-center mb-12 tracking-wide font-light">AI-DRIVEN OUTFIT RECOMMENDER</p>
-                    {/* INPUTS */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 w-full mb-10">
-                         <div className="flex flex-col items-center gap-2">
-                            <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base">EVENT TYPE</span>
-                            <input type="text" value={eventType} onChange={(e) => setEventType(e.target.value)} className="w-full bg-white/20 backdrop-blur-md h-10 md:h-12 rounded-xl px-4 outline-none text-white text-center border border-white/20 focus:bg-white/20 transition-all text-sm md:text-base"/>
+                    {/* DROPDOWN */}
+                    <div className="grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-4 w-full mb-10">
+                        <div className="flex flex-col items-center md:col-span-2 gap-2">
+                            <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base text-white">EVENT TYPE</span>
+                            <div className="relative w-full">
+                                <select
+                                    value={eventType}
+                                    onChange={(e) => setEventType(e.target.value)}
+                                    className="w-full bg-white/20 backdrop-blur-md h-12 rounded-xl px-4 text-white border border-white/20 focus:bg-white/30 outline-none appearance-none text-center cursor-pointer"
+                                >
+                                    <option value="" disabled className="bg-[#5f5a75]/50 text-white">Select Event</option>
+                                    {EVENT_OPTIONS.map(opt => <option key={opt} value={opt} className="bg-[#7d6a80] text-white">{opt}</option>)}
+                                </select>
+                            </div>
                         </div>
-                        <div className="flex flex-col items-center gap-2">
-                            <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base">STYLE</span>
-                            <input type="text" value={style} onChange={(e) => setStyle(e.target.value)} className="w-full bg-white/20 backdrop-blur-md h-10 md:h-12 rounded-xl px-4 outline-none text-white text-center border border-white/20 focus:bg-white/20 transition-all text-sm md:text-base"/>
+
+                        <div className="flex flex-col items-center md:col-span-2 gap-2">
+                            <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base text-white">STYLE</span>
+                            <div className="relative w-full">
+                                <select
+                                    value={style}
+                                    onChange={(e) => setStyle(e.target.value)}
+                                    className="w-full bg-white/20 backdrop-blur-md h-12 rounded-xl px-4 text-white border border-white/20 focus:bg-white/30 outline-none appearance-none text-center cursor-pointer"
+                                >
+                                    <option value="" disabled className="bg-[#5f5a75]/50 text-white">Select Style</option>
+                                    {STYLE_OPTIONS.map(opt => <option key={opt} value={opt} className="bg-[#7d6a80] text-white">{opt}</option>)}
+                                </select>
+                            </div>                        
                         </div>
-                         <div className="flex flex-col items-center gap-2">
-                            <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base">WEATHER</span>
-                            <input type="text" value={weather} onChange={(e) => setWeather(e.target.value)} className="w-full bg-white/20 backdrop-blur-md h-10 md:h-12 rounded-xl px-4 outline-none text-white text-center border border-white/20 focus:bg-white/20 transition-all text-sm md:text-base"/>
+
+                        <div className="flex flex-col items-center md:col-span-2 gap-2">
+                            <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base text-white">WEATHER</span>
+                            <div className="relative w-full">
+                                <select
+                                    value={weather}
+                                    onChange={(e) => setWeather(e.target.value)}
+                                    className="w-full bg-white/20 backdrop-blur-md h-12 rounded-xl px-4 text-white border border-white/20 focus:bg-white/30 outline-none appearance-none text-center cursor-pointer"
+                                >
+                                    <option value="" disabled className="bg-[#5f5a75]/50 text-white">Select Weather</option>
+                                    {WEATHER_OPTIONS.map(opt => <option key={opt} value={opt} className="bg-[#7d6a80] text-white">{opt}</option>)}
+                                </select>
+                            </div>                        
+                        </div>
+
+                        <div className="flex flex-col items-center md:col-span-2 md:col-start-2 gap-2">
+                            <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base text-white">IDENTITY</span>
+                            <div className="relative w-full">
+                                <select
+                                    value={gender}
+                                    onChange={(e) => setGender(e.target.value)}
+                                    className="w-full bg-white/20 backdrop-blur-md h-12 rounded-xl px-4 text-white border border-white/20 focus:bg-white/30 outline-none appearance-none text-center cursor-pointer"
+                                >
+                                    {GENDER_OPTIONS.map(opt => <option key={opt} value={opt} className="bg-[#7d6a80] text-white">{opt}</option>)}
+                                </select>
+                            </div>                        
+                        </div>
+
+                        <div className="flex flex-col items-center md:col-span-2 gap-2">
+                            <span className="font-bold tracking-wide text-shadow-sm text-xs md:text-base text-white">BODY TYPE</span>
+                            <div className="relative w-full">
+                                <select
+                                    value={bodyType}
+                                    onChange={(e) => setBodyType(e.target.value)}
+                                    className="w-full bg-white/20 backdrop-blur-md h-12 rounded-xl px-4 text-white border border-white/20 focus:bg-white/30 outline-none appearance-none text-center cursor-pointer"
+                                >
+                                    {BODY_TYPES.map(opt => <option key={opt} value={opt} className="bg-[#7d6a80] text-white">{opt}</option>)}
+                                </select>
+                            </div>                        
                         </div>
                     </div>
                 </div>
@@ -303,6 +414,49 @@ const Dashboard = () => {
                                                         )}
                                                     </div>
                                                 )}
+                                                <div className="mt-6 border-t border-white/20 pt-4">
+                                                    <h3 className="text-white font-bold mb-2 text-sm uppercase tracking widest">Visual Try-On Preview</h3>
+                                                    {!generatedImage && (
+                                                        <button onClick={() => handleGenerateImage(
+                                                            (msg.content.outfit ? msg.content.outfit.join(", ") : "Outfit") + ". " + msg.content.note
+                                                        )}
+                                                        disabled={isGeneratingImage}
+                                                        className="bg-[#aa4bb7] hover:bg-[#a61db8] text-white px-4 py-2 rounded-lg transition-all w-full md:w-auto text-xs md:text-sm font-bold shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                                                        >
+                                                            {isGeneratingImage ? (
+                                                                <>
+                                                                    <span className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full"></span>
+                                                                    Generating Preview...
+                                                                </>
+                                                            ) : (
+                                                                <>
+                                                                    <span>🌸</span> Generate Look for My Body Type
+                                                                </>
+                                                            )}
+                                                        </button>
+                                                    )}
+
+                                                    {generatedImage && (
+                                                        <div className="flex flex-col items-center gap-4 mt-4 animate-fade-in bg-black/20 p-4 rounded-xl border border-white/10">
+                                                            <div className="relative group">
+                                                                <img 
+                                                                    src={generatedImage} 
+                                                                    alt="AI Outfit Generation" 
+                                                                    className="w-full max-w-sm rounded-xl shadow-2xl border border-white/20"
+                                                                />
+                                                                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors rounded-xl pointer-events-none"></div>
+                                                            </div>
+                                                            
+                                                            <a 
+                                                                href={generatedImage} 
+                                                                download={`fit_outfit_${new Date().getTime()}.png`}
+                                                                className="flex items-center gap-2 bg-[#aa4bb7] hover:bg-[#a61db8] text-white px-6 py-2 rounded-lg font-bold text-sm shadow-md hover:scale-105 transition-transform"
+                                                            >
+                                                                Download Image
+                                                            </a>
+                                                        </div>
+                                                    )}
+                                                </div>
                                             </div>
                                         </div>
                                     ) : (

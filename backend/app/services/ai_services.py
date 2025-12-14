@@ -3,6 +3,10 @@ from app.core.config import settings
 from google.generativeai.types import HarmCategory, HarmBlockThreshold
 import json
 import traceback
+import requests
+import os
+import random
+import urllib.parse
 
 # Configure the API key
 genai.configure(api_key=settings.GOOGLE_API_KEY)
@@ -93,5 +97,36 @@ def generate_fashion_chat_response(
 
     except Exception as e:
         print(f"Error calling Gemini: {e}")
+        traceback.print_exc()
+        return None
+    
+# IMAGE GENERATION (Use of Pollinations.ai)
+def generate_outfit_image(outfit_description: str, body_type: str, gender: str = "woman"):
+    """
+    Uses Pollinations.ai.
+    """
+    subject_prompt = f"{body_type} {gender}"
+
+    if gender.lower() in ["non-binary", "genderqueer"]:
+        subject_prompt = f"{body_type} androgynous fashion model"
+
+    prompt = (
+        f"full body fashion photo of a {subject_prompt} wearing {outfit_description}, "
+        f"realistic, 8k, high quality, studio lighting"
+    )
+
+    encoded_prompt = urllib.parse.quote(prompt)
+    seed = random.randint(1, 10000)
+    image_url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?seed={seed}&width=512&height=768nologo=true"
+
+    try:
+        response = requests.get(image_url)
+        if response.status_code == 200:
+            return response.content
+        else:
+            print(f"Image generation failed with status code: {response.status_code}")
+            return None
+    except Exception as e:
+        print(f"Error generating image: {e}")
         traceback.print_exc()
         return None
