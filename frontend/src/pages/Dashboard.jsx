@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { MapPin, Send, LayoutGrid, X, PlusCircle, Lock, Heart } from 'lucide-react';
+import { MapPin, Send, LayoutGrid, X, PlusCircle, Lock, Heart, Sparkle } from 'lucide-react';
 import { sendChatMessage, getSessions, getSessionMessages, saveOutfitToProfile } from '../services/api';
 import api from '../services/api';
 
@@ -430,7 +430,7 @@ const Dashboard = () => {
                                                                 </>
                                                             ) : (
                                                                 <>
-                                                                    <span>🌸</span> Generate Look for My Body Type
+                                                                    <Sparkles size={18} className="text-yellow-300"/> Generate Look for My Body Type
                                                                 </>
                                                             )}
                                                         </button>
